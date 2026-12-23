@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="MetroBoard">
+  <article class="inside">
+    <h1>MetroBoard</h1>
+    <p class="lead">A dedicated touchscreen display for Washington Metro departures.</p>
+    <div class="entry">
+      <h2>When the feed drops</h2>
+      <p>MetroBoard keeps the last successful update and marks it as stale. You can see when the board last heard from the feed before deciding whether to trust the arrival times.</p>
+    </div>
+    <div class="board">
+      <h2>Red Line · Example station</h2>
+      <table>
+        <thead><tr><th scope="col">Destination</th><th scope="col">Arrival</th></tr></thead>
+        <tbody><tr><td>Shady Grove</td><td>3 min</td></tr><tr><td>Glenmont</td><td>Delayed</td></tr></tbody>
+      </table>
+      <p>Sample data · Last successful update 4 minutes ago</p>
+    </div>
+    <p><a href="https://github.com/smyhill/metroboard">Source on GitHub</a></p>
+  </article>
+</SiteLayout>
