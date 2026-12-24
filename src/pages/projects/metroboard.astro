@@ -1,14 +1,10 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="MetroBoard" description="MetroBoard is Simon Myhill’s touchscreen display for Washington Metro departures. See live Red Line arrivals from Metro Center and try a simulated feed outage.">
+<SiteLayout title="MetroBoard" description="MetroBoard is Simon Myhill’s touchscreen display for Washington Metro departures. View live Red Line arrivals from Metro Center on the original MetroBoard display.">
   <article class="inside">
     <h1>MetroBoard</h1>
     <p class="lead">A dedicated touchscreen display for Washington Metro departures.</p>
-    <div class="entry">
-      <h2>When the feed drops</h2>
-      <p>MetroBoard keeps the last successful update and marks it as stale. You can see when the board last heard from the feed before deciding whether to trust the arrival times.</p>
-    </div>
     <section class="live-demo" data-live-demo aria-labelledby="live-demo-title">
       <h2 id="live-demo-title">Live at Metro Center</h2>
       <p>Try the MetroBoard screen with real Red Line arrivals from <a href="https://developer.wmata.com/">WMATA</a>.</p>
@@ -18,26 +14,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       </div>
       <div id="live-metroboard" data-live-frame data-url="https://simon-metroboard-live.simonmyhill.workers.dev/" hidden></div>
     </section>
-    <section class="board" data-metroboard data-feed="current" aria-labelledby="demo-title">
-      <h2 id="demo-title">Red Line · Example station</h2>
-      <p class="board-caption">Simulation · Sample arrivals</p>
-      <table aria-label="Example departures">
-        <thead><tr><th scope="col">Destination</th><th scope="col">Arrival</th></tr></thead>
-        <tbody>
-          <tr><td>Shady Grove</td><td>3 min</td></tr>
-          <tr><td>Glenmont</td><td data-glenmont>7 min</td></tr>
-        </tbody>
-      </table>
-      <p class="board-status" role="status" data-board-status>Feed connected · Simulated update received</p>
-      <div class="board-controls" data-board-controls hidden>
-        <button type="button" data-delay>Simulate delay</button>
-        <button type="button" data-connection>Disconnect feed</button>
-      </div>
-    </section>
     <p><a href="https://github.com/smyhill/metroboard">Source on GitHub</a></p>
   </article>
 </SiteLayout>
-
 
 <script>
   const live = document.querySelector('[data-live-demo]');
@@ -61,39 +40,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       liveFrame.hidden = !isOpening;
       liveToggle.setAttribute('aria-expanded', String(isOpening));
       liveToggle.textContent = isOpening ? 'Hide live arrivals' : 'Show live arrivals';
-    });
-  }
-
-  const board = document.querySelector<HTMLElement>('[data-metroboard]');
-  const glenmont = board?.querySelector('[data-glenmont]');
-  const status = board?.querySelector('[data-board-status]');
-  const controls = board?.querySelector<HTMLElement>('[data-board-controls]');
-  const delay = board?.querySelector<HTMLButtonElement>('[data-delay]');
-  const connection = board?.querySelector<HTMLButtonElement>('[data-connection]');
-
-  if (board && glenmont && status && controls && delay && connection) {
-    let isConnected = true;
-    let hasDelay = false;
-    controls.hidden = false;
-
-    delay.addEventListener('click', () => {
-      if (!isConnected) return;
-      hasDelay = !hasDelay;
-      glenmont.textContent = hasDelay ? 'Delayed' : '7 min';
-      delay.textContent = hasDelay ? 'Clear delay' : 'Simulate delay';
-      status.textContent = hasDelay
-        ? 'Feed connected · Simulated delay reported for Glenmont'
-        : 'Feed connected · Simulated delay cleared';
-    });
-
-    connection.addEventListener('click', () => {
-      isConnected = !isConnected;
-      board.dataset.feed = isConnected ? 'current' : 'stale';
-      delay.disabled = !isConnected;
-      connection.textContent = isConnected ? 'Disconnect feed' : 'Reconnect feed';
-      status.textContent = isConnected
-        ? 'Feed restored · New simulated update received' + (hasDelay ? ' · Glenmont still delayed' : '')
-        : 'Stale · Feed disconnected · Showing the last received sample, now 4 minutes old';
     });
   }
 </script>
