@@ -4,8 +4,9 @@ import '../styles/site.css';
 interface Props {
   title?: string;
   description: string;
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const pages = [
   { href: '/work/', label: 'Work / CV' },
   { href: '/projects/', label: 'Projects' },
@@ -24,7 +25,9 @@ const canonicalUrl = new URL(currentPath, Astro.site);
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <meta name="description" content={description} />
     <title>{title ? `${title} · Simon Myhill` : 'Simon Myhill · Software Engineer'}</title>
-    <link rel="canonical" href={canonicalUrl.href} />
+    {noindex
+      ? <meta name="robots" content="noindex" />
+      : <link rel="canonical" href={canonicalUrl.href} />}
     <slot name="head" />
   </head>
   <body>
