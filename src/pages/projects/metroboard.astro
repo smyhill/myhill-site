@@ -1,45 +1,18 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const liveBoardUrl = 'https://simon-metroboard-live.simonmyhill.workers.dev/';
 ---
 <SiteLayout title="MetroBoard" description="MetroBoard is Simon Myhill’s touchscreen display for Washington Metro departures. View live Red Line arrivals from Metro Center on the original MetroBoard display.">
   <article class="inside">
     <h1>MetroBoard</h1>
     <p class="lead">A dedicated touchscreen display for Washington Metro departures.</p>
-    <section class="live-demo" data-live-demo aria-labelledby="live-demo-title">
+    <section class="live-demo" aria-labelledby="live-demo-title">
       <h2 id="live-demo-title">Live at Metro Center</h2>
       <p>Try the MetroBoard screen with real Red Line arrivals from <a href="https://developer.wmata.com/">WMATA</a>.</p>
-      <div class="live-demo-actions">
-        <button type="button" data-live-toggle aria-expanded="false" aria-controls="live-metroboard" hidden>Show live arrivals</button>
-        <a href="https://simon-metroboard-live.simonmyhill.workers.dev/">Open the full board</a>
-      </div>
-      <div id="live-metroboard" data-live-frame data-url="https://simon-metroboard-live.simonmyhill.workers.dev/" hidden></div>
+      <p><a href={liveBoardUrl}>Open the full board</a></p>
+      <iframe title="MetroBoard live Red Line arrivals at Metro Center" src={liveBoardUrl} sandbox="allow-scripts allow-same-origin"></iframe>
     </section>
     <p><a href="https://github.com/smyhill/metroboard">Source on GitHub</a></p>
   </article>
 </SiteLayout>
-
-<script>
-  const live = document.querySelector('[data-live-demo]');
-  const liveToggle = live?.querySelector<HTMLButtonElement>('[data-live-toggle]');
-  const liveFrame = live?.querySelector<HTMLElement>('[data-live-frame]');
-  const liveUrl = liveFrame?.dataset.url;
-
-  if (liveToggle && liveFrame && liveUrl) {
-    liveToggle.hidden = false;
-    liveToggle.addEventListener('click', () => {
-      const isOpening = liveFrame.hidden;
-      if (isOpening) {
-        const frame = document.createElement('iframe');
-        frame.title = 'MetroBoard live Red Line arrivals at Metro Center';
-        frame.src = liveUrl;
-        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-        liveFrame.replaceChildren(frame);
-      } else {
-        liveFrame.replaceChildren();
-      }
-      liveFrame.hidden = !isOpening;
-      liveToggle.setAttribute('aria-expanded', String(isOpening));
-      liveToggle.textContent = isOpening ? 'Hide live arrivals' : 'Show live arrivals';
-    });
-  }
-</script>
