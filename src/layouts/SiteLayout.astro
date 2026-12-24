@@ -3,8 +3,9 @@ import '../styles/site.css';
 
 interface Props {
   title?: string;
+  description: string;
 }
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 const pages = [
   { href: '/work/', label: 'Work / CV' },
   { href: '/projects/', label: 'Projects' },
@@ -12,6 +13,7 @@ const pages = [
   { href: '/contact/', label: 'Contact' },
 ];
 const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -19,8 +21,10 @@ const currentPath = Astro.url.pathname;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Simon Myhill builds products from scratch, untangles complex systems, and helps engineering teams ship." />
-    <title>{title ? `${title} · Simon Myhill` : 'Simon Myhill'}</title>
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · Simon Myhill` : 'Simon Myhill · Software Engineer'}</title>
+    <link rel="canonical" href={canonicalUrl.href} />
+    <slot name="head" />
   </head>
   <body>
     {title && (

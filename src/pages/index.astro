@@ -1,7 +1,27 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+const description = 'Simon Myhill is a software engineer focused on backend and platform systems. Explore his work, projects, and résumé.';
+const homeUrl = new URL('/', Astro.site).href;
+const profiles = {
+  github: 'https://github.com/smyhill',
+  linkedin: 'https://www.linkedin.com/in/myhillsimon/',
+};
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: homeUrl,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${homeUrl}#simon-myhill`,
+    name: 'Simon Myhill',
+    url: homeUrl,
+    jobTitle: 'Software Engineer',
+    sameAs: Object.values(profiles),
+  },
+};
 ---
-<SiteLayout>
+<SiteLayout {description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(profilePage)} />
   <div class="sheet">
       <div class="identity">
         <div class="proof">
@@ -23,8 +43,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <div class="intro">
         <p>I build products from scratch, untangle complex systems, and help engineering teams ship.</p>
         <div class="external">
-          <a href="https://github.com/smyhill">GitHub</a>
-          <a href="https://www.linkedin.com/in/myhillsimon/">LinkedIn</a>
+          <a href={profiles.github}>GitHub</a>
+          <a href={profiles.linkedin}>LinkedIn</a>
         </div>
       </div>
     </div>
